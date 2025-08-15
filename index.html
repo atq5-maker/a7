@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>atq</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://i.pinimg.com/originals/51/ae/a3/51aea3393b8234a1e69d8713a0a58bc3.gif') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+    .info {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #ffffff;
+      text-shadow: 0 0 8px #fff, 0 0 15px #fff, 0 0 25px #fff;
+      letter-spacing: 4.5px;
+      white-space: pre-wrap;
+    }
+    .text {
+      margin-top: 20px;
+      font-size: 3em;
+      color: #ffffff;
+      text-shadow: 0 0 8px #fff, 0 0 15px #fff, 0 0 25px #fff;
+      letter-spacing: 4.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://media.vocaroo.com/mp3/1hiEpfsqCsGu" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="info" id="ip-info">
+    <strong>IP: <span id="ip"></span></strong><br />
+    <span><strong>City:</strong> <span id="city"></span></span><br />
+    <span><strong>Region:</strong> <span id="region"></span></span><br />
+    <span><strong>Country:</strong> <span id="country"></span></span><br />
+    <span><strong>Location:</strong> <span id="loc"></span></span><br />
+    <span><strong>Organization:</strong> <span id="org"></span></span><br />
+    <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+  </div>
+
+  <div class="text">atq</div>
+
+  <script>
+    fetch('https://ipinfo.io/json?token=YOUR_TOKEN_HERE')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('ip').textContent = data.ip || 'N/A';
+        document.getElementById('city').textContent = data.city || 'N/A';
+        document.getElementById('region').textContent = data.region || 'N/A';
+        document.getElementById('country').textContent = data.country || 'N/A';
+        document.getElementById('loc').textContent = data.loc || 'N/A';
+        document.getElementById('org').textContent = data.org || 'N/A';
+        document.getElementById('timezone').textContent = data.timezone || 'N/A';
+      });
+  </script>
+
+</body>
+</html>
